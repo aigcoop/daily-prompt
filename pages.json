@@ -334,5 +334,12 @@
     "kind": "사진 + 영상",
     "photo": "photo.jpg",
     "locked": false
+  },
+  {
+    "no": "049",
+    "title": "산타가 던져 준 선물 상자",
+    "kind": "영상",
+    "photo": "photo.jpg",
+    "locked": false
   }
 ]
