@@ -355,5 +355,12 @@
     "kind": "사진 + 영상",
     "photo": "photo.jpg",
     "locked": false
+  },
+  {
+    "no": "052",
+    "title": "요정의 등불 축제",
+    "kind": "사진 + 영상",
+    "photo": "photo.jpg",
+    "locked": false
   }
 ]
