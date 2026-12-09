@@ -362,5 +362,12 @@
     "kind": "사진 + 영상",
     "photo": "photo.jpg",
     "locked": false
+  },
+  {
+    "no": "053",
+    "title": "두리안 냄새 맡기",
+    "kind": "사진 + 영상",
+    "photo": "photo.jpg",
+    "locked": false
   }
 ]
