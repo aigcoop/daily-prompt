@@ -22,7 +22,7 @@
 
   <h2><span class="step">1단계</span>사진 만들기</h2>
   <figure>
-    <img src="photo.jpg" width="720" height="1290" alt="눈 내리는 오두막 마을에서 빨간 목도리를 두르고 두 팔을 벌려 눈송이를 맞는 3D 애니메이션 캐릭터 예시 사진">
+    <img src="photo.jpg?v=2" width="720" height="1280" alt="눈 내리는 오두막 마을에서 빨간 목도리를 두르고 두 팔을 벌려 눈송이를 맞는 3D 애니메이션 캐릭터 예시 사진">
     <figcaption><span>AI로 만든 예시 사진</span><a class="dl" href="photo.jpg" download="오늘의프롬프트-사진.jpg"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 4v11M8 11l4 4 4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>사진 저장</a></figcaption>
   </figure>
   <p class="how">제미나이나 챗GPT에 <b>본인 사진을 먼저 올리고</b>, 아래 프롬프트를 붙여넣으세요.</p>
@@ -32,6 +32,10 @@
   <p class="msg" id="m-p1" role="status" aria-live="polite"></p>
 
   <h2><span class="step">2단계</span>영상 만들기</h2>
+  <figure>
+    <video src="video.mp4" poster="photo.jpg?v=2" controls playsinline preload="metadata" width="720" height="1280"></video>
+    <figcaption><span>AI로 만든 예시 영상</span><a class="dl" href="video.mp4" download="오늘의프롬프트-영상.mp4"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 4v11M8 11l4 4 4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>영상 저장</a></figcaption>
+  </figure>
   <p class="how">1단계에서 만든 <b>사진을 영상 도구에 첫 장면으로 올리고</b>, 아래 프롬프트를 붙여넣으세요.</p>
   <div class="box" id="p2">10초 영상. 첫 프레임 이미지를 그대로 이어서 컷 없이 한 장면.
 꼭 지킬 것: 얼굴·헤어스타일·안경·옷은 첫 프레임 그대로. 첫 프레임의 3D 애니메이션 그림체, 배경, 빛은 끝까지 그대로. 대사는 아래 한 줄을 주인공 캐릭터 한 명만, 한 번만 말하고 다른 말을 더하거나 반복하지 않음. 입 모양은 대사에 맞추고 대사가 끝나면 입을 다묾. 얼굴과 손 변형 없음.
