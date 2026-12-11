@@ -375,5 +375,12 @@
     "title": "별을 낚는 밤",
     "kind": "사진 + 영상",
     "photo": "photo.jpg"
+  },
+  {
+    "no": "055",
+    "title": "눈 오는 마을의 겨울밤",
+    "kind": "사진 + 영상",
+    "photo": "photo.jpg",
+    "locked": false
   }
 ]
