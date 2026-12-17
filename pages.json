@@ -394,5 +394,12 @@
     "title": "띵동, 초인종 소리 스토리 광고",
     "kind": "사진 + 영상",
     "photo": "photo.jpg"
+  },
+  {
+    "no": "058",
+    "title": "크리스마스 미니어처 마을 제품 광고",
+    "kind": "영상",
+    "photo": "photo.jpg",
+    "locked": false
   }
 ]
