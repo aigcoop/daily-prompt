@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 로사쌤의 무료 프롬프트북</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="사진 한 장으로 완성하는 인물 화보·인사 카드 프롬프트 100개. 복사해서 바로 쓰세요.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700&display=swap">
+<style>
+/* 레이아웃: 어두운 갤러리 벽에 초상화를 건 화보집. 목록은 이미지와 복사 버튼만, 프롬프트는 상세 보기에서. */
+:root { --bg:#131119; --surface:#1c1924; --raised:#252130; --ink:#f1ece4; --muted:#a39cab; --line:#34303f; --gold:#cfae72; --gold-ink:#17131c; --veil:rgba(9,8,13,.78); --shade:rgba(0,0,0,.45);
+  --serif:"Noto Serif KR","Apple SD Gothic Neo",serif; --sans:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Segoe UI",sans-serif; --num:"Cormorant Garamond","Noto Serif KR",serif; color-scheme:dark; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg:#f5f2ee; --surface:#ffffff; --raised:#f0ece6; --ink:#211c2b; --muted:#6f6878; --line:#e0d9cf; --gold:#8c6a2c; --gold-ink:#ffffff; --veil:rgba(33,28,43,.55); --shade:rgba(60,45,20,.14); color-scheme:light } }
+:root[data-theme="light"] { --bg:#f5f2ee; --surface:#ffffff; --raised:#f0ece6; --ink:#211c2b; --muted:#6f6878; --line:#e0d9cf; --gold:#8c6a2c; --gold-ink:#ffffff; --veil:rgba(33,28,43,.55); --shade:rgba(60,45,20,.14); color-scheme:light }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.6; }
+body::before { content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:60; background:var(--bg); }
+button { font-family:inherit; cursor:pointer; }
+.wrap { max-width:1160px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)); }
+header .wrap { padding-block:16px 12px; }
+.eyebrow { font-family:var(--num); font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); margin:0 0 4px; }
+h1 { margin:0; font-family:var(--serif); font-weight:700; font-size:clamp(19px,3.6vw,26px); line-height:1.3; letter-spacing:-.02em; text-wrap:balance; }
+.lead { margin:6px 0 0; color:var(--muted); font-size:12.5px; line-height:1.55; max-width:60ch; }
+.rule { height:1px; background:linear-gradient(90deg,var(--gold),transparent 70%); margin-top:12px; opacity:.7; }
+.by { margin:10px 0 0; font-size:min(11.5px, 2.7vw); color:var(--muted); letter-spacing:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.by i { font-style:normal; margin:0 .45em; color:var(--gold); }
+.by b { color:var(--ink); font-weight:700; font-size:1.25em; }
+footer .wrap { padding-block:22px 34px; border-top:1px solid var(--line); text-align:center; color:var(--muted); font-size:12px; line-height:1.8; }
+.credit { padding:18px 20px 22px; border-top:1px solid var(--line); text-align:center; color:var(--muted); font-size:12px; line-height:1.8; }
+.credit .mark, footer .mark { font-family:var(--serif); font-weight:700; font-size:14px; color:var(--ink); }
+.credit .mark span, footer .mark span { color:var(--gold); }
+.bar { position:sticky; top:env(safe-area-inset-top,0px); z-index:50; background:var(--bg); border-bottom:1px solid var(--line); }
+.bar .wrap { padding-block:12px 0; }
+.search { width:100%; border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:2px; padding:12px 14px; font-size:15px; font-family:inherit; outline:none; }
+.search::placeholder { color:var(--muted); }
+.search:focus-visible { border-color:var(--gold); }
+.tabs { display:flex; gap:6px; overflow-x:auto; padding:0 0 10px; scrollbar-width:none; }
+.tabs::-webkit-scrollbar { display:none; }
+.tab { flex:0 0 auto; display:inline-flex; align-items:baseline; gap:5px; background:var(--surface); border:1px solid var(--line); border-radius:999px; color:var(--ink); padding:7px 12px; font-size:13px; font-weight:500; white-space:nowrap; }
+.tab[aria-pressed="true"] { background:var(--gold); border-color:var(--gold); color:var(--gold-ink); font-weight:700; }
+.count { margin:12px 0 10px; color:var(--muted); font-size:12.5px; font-variant-numeric:tabular-nums; }
+.grid { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; padding:2px 0 36px; }
+@media (min-width:600px) { .grid { grid-template-columns:repeat(2, minmax(0,1fr)); gap:18px; } }
+@media (min-width:900px) { .grid { grid-template-columns:repeat(3, minmax(0,1fr)); } }
+@media (min-width:1150px) { .grid { grid-template-columns:repeat(4, minmax(0,1fr)); } }
+.card { min-width:0; display:flex; flex-direction:column; gap:8px; padding:7px 7px 9px; background:var(--surface); border:1px solid var(--line); border-radius:8px; box-shadow:0 6px 18px var(--shade); }
+.plate { display:block; width:100%; padding:0; border:0; background:var(--raised); border-radius:5px; overflow:hidden; }
+.plate:hover .half img { transform:scale(1.03); }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); }
+.half { position:relative; aspect-ratio:4/5; max-width:100%; background:var(--raised); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.half img { width:100%; height:100%; object-fit:cover; object-position:50% 10%; display:block; transition:transform .35s; }
+.tag { position:absolute; left:6px; bottom:6px; font-size:10px; letter-spacing:.1em; padding:2px 7px; border-radius:999px; background:var(--veil); color:#f4efe6; }
+.ph { color:var(--muted); font-size:12px; text-align:center; padding:12px; }
+.meta { display:flex; gap:8px; align-items:baseline; padding:0 3px; }
+.no { font-family:var(--num); font-style:italic; font-size:19px; line-height:1; color:var(--gold); font-variant-numeric:tabular-nums; }
+.names { min-width:0; }
+.cat { font-size:11px; letter-spacing:.14em; color:var(--muted); }
+.title { font-family:var(--serif); font-weight:700; font-size:14px; line-height:1.35; letter-spacing:-.01em; overflow-wrap:anywhere; }
+.acts { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.card .title { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.seg { display:flex; min-width:0; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+.seg button { display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:34px; border:0; background:transparent; color:var(--ink); font-size:12px; font-weight:500; white-space:nowrap; padding:0 6px; transition:background .2s, color .2s; }
+.seg button:first-child { flex:1; min-width:0; }
+.seg button + button { flex:0 0 36px; border-left:1px solid var(--line); color:var(--gold); }
+.seg button:hover { background:var(--raised); }
+.seg svg { width:13px; height:13px; flex:0 0 auto; }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:42px; border:1px solid var(--line); background:transparent; color:var(--ink); border-radius:2px; padding:9px 10px; font-size:13px; font-weight:500; letter-spacing:.01em; transition:border-color .2s, background .2s, color .2s; }
+.btn:hover { border-color:var(--gold); }
+.btn.gold { background:var(--gold); border-color:var(--gold); color:var(--gold-ink); font-weight:700; }
+.btn svg { width:15px; height:15px; flex:0 0 auto; }
+:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+.empty { padding:56px 0; text-align:center; color:var(--muted); }
+
+.veil { position:fixed; inset:0; z-index:100; background:var(--veil); backdrop-filter:blur(6px); overflow-y:auto; padding:calc(env(safe-area-inset-top,0px) + 14px) max(12px, env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 14px) max(12px, env(safe-area-inset-left,0px)); }
+.sheet { max-width:980px; margin:0 auto; background:var(--surface); border:1px solid var(--line); border-radius:4px; box-shadow:0 30px 80px var(--shade); }
+.shead { display:flex; align-items:flex-start; gap:14px; padding:20px 20px 16px; border-bottom:1px solid var(--line); }
+.shead .no { font-size:40px; }
+.shead .names { flex:1; }
+.shead .title { font-size:clamp(18px,3.4vw,24px); }
+.shead .no { font-size:40px; }
+.icon { flex:0 0 auto; width:42px; height:42px; display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--line); background:transparent; color:var(--ink); border-radius:50%; }
+.icon:hover { border-color:var(--gold); color:var(--gold); }
+.icon svg { width:18px; height:18px; }
+.cols { display:grid; grid-template-columns:minmax(0,1fr); gap:1px; background:var(--line); }
+@media (min-width:760px) { .cols { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+.col { min-width:0; background:var(--surface); padding:20px; display:flex; flex-direction:column; gap:14px; }
+.col .shot { position:relative; aspect-ratio:3/4; max-width:100%; width:100%; max-height:62vh; margin:0 auto; background:var(--raised); border:1px solid var(--line); border-radius:3px; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+.col .shot img { width:100%; height:100%; object-fit:cover; object-position:50% 12%; display:block; }
+.savefab { position:absolute; right:10px; bottom:10px; width:40px; height:40px; display:inline-flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,.55); border-radius:50%; background:rgba(20,17,26,.55); color:#fff; backdrop-filter:blur(6px); transition:background .2s, transform .2s; }
+.savefab:hover { background:rgba(20,17,26,.78); transform:translateY(-1px); }
+.savefab svg { width:18px; height:18px; }
+.savefab.ok { background:var(--gold); border-color:var(--gold); color:var(--gold-ink); }
+.savefab.no { background:rgba(150,40,40,.85); }
+.who { font-size:11px; letter-spacing:.18em; color:var(--gold); }
+.lookname { font-family:var(--serif); font-weight:700; font-size:17px; line-height:1.4; }
+.prompt { margin:0; font-family:var(--sans); font-size:13px; line-height:1.75; color:var(--ink); white-space:pre-wrap; overflow-wrap:anywhere; background:var(--raised); border:1px solid var(--line); border-radius:3px; padding:14px; max-height:260px; overflow-y:auto; user-select:text; }
+.sfoot { display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:16px 20px 20px; border-top:1px solid var(--line); }
+.sfoot .btn { flex:0 0 auto; padding-inline:18px; }
+.note { flex:1 1 220px; min-width:0; color:var(--muted); font-size:12px; overflow-wrap:anywhere; user-select:all; }
+.pair2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.sharebox { border:1px solid var(--line); background:var(--raised); border-radius:3px; padding:12px; display:flex; flex-direction:column; gap:10px; }
+.sharebox p { margin:0; font-size:12px; color:var(--muted); }
+.links { display:flex; flex-wrap:wrap; gap:8px; }
+.links a, .links button { display:inline-flex; align-items:center; min-height:38px; padding:8px 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--ink); font-size:13px; font-weight:500; text-decoration:none; font-family:inherit; }
+.links a:hover, .links button:hover { border-color:var(--gold); color:var(--gold); }
+@media (prefers-reduced-motion: reduce) { .half img, .btn, .seg button { transition:none; } .plate:hover .half img { transform:none; } }
+/* 책 탭(왕실 드레스 / 시즌·이벤트)과 한 장짜리 카드 */
+.books { display:flex; gap:6px; overflow-x:auto; margin:0; padding:10px 0 7px; scrollbar-width:none; }
+.books::-webkit-scrollbar { display:none; }
+.group { flex:0 0 auto; align-self:center; font-size:11px; font-weight:700; color:var(--gold); white-space:nowrap; padding:0 2px 0 4px; }
+.group:first-child { padding-left:0; }
+.book { flex:0 0 auto; display:inline-flex; align-items:baseline; gap:5px; padding:7px 12px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--ink); font-size:13px; font-weight:500; white-space:nowrap; }
+.book b { font-weight:inherit; }
+.book .sub { font-size:11px; color:var(--muted); }
+.book[aria-pressed="true"] { background:var(--ink); border-color:var(--ink); color:var(--bg); font-weight:700; }
+.book[aria-pressed="true"] .sub { color:inherit; opacity:.7; }
+.tab .n, .book .n { font-size:11px; opacity:.65; font-variant-numeric:tabular-nums; }
+.grid.single { grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
+@media (min-width:600px) { .grid.single { grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; } }
+@media (min-width:900px) { .grid.single { grid-template-columns:repeat(4, minmax(0,1fr)); } }
+@media (min-width:1150px) { .grid.single { grid-template-columns:repeat(5, minmax(0,1fr)); } }
+.half.one { aspect-ratio:3/4; }
+.half.one img { object-position:50% 20%; }
+.vbadge { position:absolute; right:6px; top:6px; font-size:10px; letter-spacing:.06em; padding:2px 8px; border-radius:999px; background:var(--gold); color:var(--gold-ink); font-weight:700; }
+.grid.single .acts { grid-template-columns:1fr; margin-top:auto; }
+.grid.single .meta { align-items:flex-start; }
+.grid.single .title { font-size:13px; white-space:normal; overflow:visible; display:block; }
+.grid.single .names { flex:1; }
+.grid.single .card.wide { grid-column:span 2; }
+.grid.single .card.wide .acts { grid-template-columns:1fr 1fr; }
+.grid.single .card.wide .title { font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.cols.one { grid-template-columns:minmax(0,1fr); }
+.col .shot.fit { aspect-ratio:auto; max-height:none; background:var(--raised); }
+.col .shot.fit img, .col .shot.fit video { width:100%; height:auto; max-height:72vh; object-fit:contain; display:block; }
+.rbadge { position:absolute; left:6px; top:6px; font-size:10px; padding:2px 7px; border-radius:999px; background:var(--veil); color:#f4efe6; }
+.refs { padding:18px 20px; border-top:1px solid var(--line); }
+.refs h4 { margin:0 0 4px; font-family:var(--serif); font-size:15px; }
+.refs p { margin:0 0 12px; font-size:12px; color:var(--muted); }
+.refgrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(96px, 1fr)); gap:8px; }
+.refgrid button { position:relative; padding:0; border:1px solid var(--line); border-radius:4px; overflow:hidden; background:var(--raised); aspect-ratio:1; }
+.refgrid img { width:100%; height:100%; object-fit:contain; display:block; }
+.refgrid span { position:absolute; right:4px; bottom:4px; width:26px; height:26px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; background:rgba(20,17,26,.6); color:#fff; }
+.refgrid svg { width:13px; height:13px; }
+.lock { position:fixed; inset:0; z-index:300; background:var(--bg); display:flex; align-items:center; justify-content:center; padding:24px max(20px, env(safe-area-inset-right,0px)) 24px max(20px, env(safe-area-inset-left,0px)); overflow-y:auto; }
+.lockbox { width:100%; max-width:340px; display:flex; flex-direction:column; gap:10px; text-align:center; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:26px 22px 20px; box-shadow:0 18px 40px var(--shade); }
+.lockbox h2 { margin:0; font-family:var(--serif); font-size:19px; line-height:1.35; text-wrap:balance; }
+.lockbox p { margin:0; font-size:13px; color:var(--muted); }
+.lockbox .eyebrow { color:var(--gold); }
+.lockbox input { width:100%; margin-top:6px; border:1px solid var(--line); background:var(--bg); color:var(--ink); border-radius:6px; padding:12px 14px; font-size:16px; font-family:inherit; text-align:center; letter-spacing:.08em; outline:none; }
+.lockbox input:focus-visible { border-color:var(--gold); }
+.lockbox .btn { width:100%; min-height:44px; }
+.lockmsg { min-height:18px; font-size:12.5px; color:var(--gold); }
+.lockfoot { font-size:11px; color:var(--muted); padding-top:8px; border-top:1px solid var(--line); }
+</style>
+<style>html{-webkit-text-size-adjust:100%}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <p class="eyebrow">당근 카페 특별판 · 100</p>
+  <h1>AI 로사쌤의 무료 프롬프트북</h1>
+  <p class="lead" id="lead"></p>
+  <div class="by"><b>AI 로사쌤</b><i>·</i>당근 카페 회원을 위한 특별판</div>
+  <div class="rule"></div>
+</div></header>
+<div class="bar"><div class="wrap">
+  <input class="search" id="q" type="search" placeholder="장소, 의상, 소품으로 검색" aria-label="프롬프트 검색">
+  <div class="books" id="books" aria-label="책"></div>
+  <div class="tabs" id="tabs" aria-label="주제"></div>
+</div></div>
+<main class="wrap">
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>검색 결과가 없습니다. 다른 단어로 찾아보세요.</p>
+</main>
+<footer><div class="wrap"><div class="mark">AI 로사쌤의 무료 프롬프트북</div>당근 카페 회원을 위한 특별판<br>© AI 로사쌤 · 무단 배포 금지</div></footer>
+<div class="veil" id="veil" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="dtitle"></div></div>
+<script src="prompts.js?v=1"></script>
+<script>
+function boot(DATA) {
+const LINK = "https://aigcoop.github.io/daily-prompt/carrot/";
+const I_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5.5A1.5 1.5 0 0 1 6.5 4H15"/></svg>';
+const I_SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.5M8.2 13.2l7.6 4.5"/></svg>';
+const I_SAVE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 19.5h14"/></svg>';
+const I_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const I_CLOSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pad = (n, w) => String(n).padStart(w || 2, "0");
+
+/* 책마다 같은 모양으로 맞춘다: parts = 복사할 프롬프트 칸(여성·남성 / 이미지·영상) */
+const VIDEO_TAB = "예시 영상";
+const PAIRMETA = {};
+const PAIR = { r:1, u:1 };
+const BOOKS = {};
+Object.keys(PAIRMETA).forEach(key => { const P = PAIRMETA[key];
+  BOOKS[key] = { group:"인물 화보", name:P.name, sub:`여성·남성 ${DATA[key].length}쌍`, w:2, hash:P.hash, file:P.file, lead:P.lead, cats:P.cats,
+    list: DATA[key].map(x => ({ book:key, no:x.no, cat:x.cat, title:x.ft, parts:[
+      { k:"f", who:"여성", name:x.ft, text:x.fp, thumb:x.fi, full:x.ff || "", short:"여성 복사" },
+      ...(x.mp ? [{ k:"m", who:"남성", name:x.mt, text:x.mp, thumb:x.mi, full:x.mf || "", short:"남성 복사" }] : []) ] })) }; });
+const BOOKDATA = DATA.b, GROUP = {}, FILE = {};
+DATA.meta.forEach(([k, slug, g]) => { GROUP[k] = g; FILE[k] = slug; });
+Object.keys(BOOKDATA).forEach(key => {
+  const D = BOOKDATA[key];
+  const list = D.list.map(x => {
+    const img = x.ni ? "" : `img/${key}/${pad(x.no, 3)}.jpg`, vid = x.v ? `video/${key}${pad(x.no, 3)}.mp4` : "";
+    const two = x.p.length > 1;
+    const parts = x.p.map((p, i) => {
+      const isVid = two ? i === 1 : /^영상/.test(p[0]);
+      const o = { k: isVid ? "v" : "i", who:p[0], name:x.t, text:p[1], fit:true, short: two ? (isVid ? "영상 복사" : "이미지 복사") : "복사" };
+      if (isVid && vid) { o.video = vid; o.poster = img; } else if (img && (!isVid || !two)) o.full = img;
+      return o; });
+    return { book:key, no:x.no, cat:x.cat, sub:x.sub || "", title:x.t, thumb:img, video:!!x.v, refs:x.r || null, refName:x.rn || "", parts }; });
+  const nv = list.filter(x => x.video).length;
+  BOOKS[key] = { group:GROUP[key], name:D.name, sub:`${list.length}장면` + (nv ? ` · 영상 ${nv}` : ""), w:3, hash:FILE[key], file:FILE[key], lead:D.lead, cats: (nv && !D.cats.some(c => { const l = list.filter(x => x.cat === c); return l.length === nv && l.every(x => x.video); })) ? [...D.cats, VIDEO_TAB] : D.cats, list };
+});
+const HASH = {}; Object.keys(BOOKS).forEach(k => HASH[BOOKS[k].hash] = k);
+const ORDER = DATA.meta.map(m => m[0]).filter(k => BOOKS[k]);
+const ALL = { name:"전체", w:3, lead:"사진 한 장으로 완성하는 인물 화보·인사 카드 프롬프트. 위쪽에서 책을 고르고 아래 주제로 좁혀 보세요. 이미지를 누르면 프롬프트 전문이 열립니다.",
+  cats:[...new Set(ORDER.map(k => BOOKS[k].group)), VIDEO_TAB], list: ORDER.flatMap(k => BOOKS[k].list) };
+const getB = k => k === "all" ? ALL : BOOKS[k];
+let bk = "all", cur = {all:"전체"}, openKey = null, lastFocus = null, dl = null;
+Object.keys(BOOKS).forEach(k => cur[k] = "전체");
+const find = (b, no) => BOOKS[b] && BOOKS[b].list.find(v => v.no == no);
+const part = (x, k) => x.parts.find(p => p.k === k) || x.parts[0];
+const inCat = (x, c) => c === "전체" || (c === VIDEO_TAB ? !!x.video : bk === "all" ? BOOKS[x.book].group === c : x.cat === c);
+
+function drawBooks() {
+  $("books").innerHTML = `<button class="book" type="button" aria-pressed="${bk==="all"}" data-book="all">전체<span class="n">${ALL.list.length}</span></button>` +
+    ORDER.map(k => { const B = BOOKS[k];
+      return `<button class="book" type="button" aria-pressed="${k===bk}" data-book="${k}"><b>${esc(B.name)}</b><span class="n">${B.list.length}</span></button>`; }).join("");
+  $("lead").textContent = getB(bk).lead;
+  const on = $("books").querySelector('[aria-pressed="true"]'); if (on) { const bx = $("books"); bx.scrollLeft = on === bx.querySelector(".book") ? 0 : Math.max(0, on.offsetLeft - bx.offsetLeft - 60); }
+}
+function drawTabs() {
+  const B = getB(bk);
+  $("tabs").innerHTML = ["전체", ...B.cats].map(c => { const n = B.list.filter(x => inCat(x, c)).length; return n || c === "전체" ? `<button class="tab" type="button" aria-pressed="${c===cur[bk]}" data-c="${esc(c)}">${c === "전체" ? "모든 주제" : esc(c)}<span class="n">${n}</span></button>` : ""; }).join("");
+}
+function half(src, label, alt, one) {
+  return `<span class="half${one ? " one" : ""}">${src ? `<img src="${src}" alt="${esc(alt)}" loading="lazy">` : `<span class="ph">예시 이미지 준비 중</span>`}${label ? `<span class="tag">${label}</span>` : ""}</span>`;
+}
+function draw() {
+  const B = getB(bk), q = $("q").value.trim().toLowerCase();
+  const list = B.list.filter(x => inCat(x, cur[bk]) && (!q || (BOOKS[x.book].name + " " + x.cat + " " + x.parts.map(p => p.name + " " + p.text).join(" ")).toLowerCase().includes(q)));
+  $("count").textContent = PAIR[bk]
+    ? `${list.length}개 장면 · 여성·남성 프롬프트 ${list.reduce((s, x) => s + x.parts.length, 0)}개`
+    : `${list.length}개의 프롬프트` + (list.some(x => x.video) ? ` · 예시 영상 ${list.filter(x => x.video).length}` : "");
+  $("empty").hidden = list.length > 0;
+  $("grid").className = "grid" + (PAIR[bk] ? "" : " single");
+  $("grid").innerHTML = list.map(x => {
+    const id = x.book + ":" + x.no;
+    const W = BOOKS[x.book].w, isR = !!PAIR[x.book];
+    const plate = isR
+      ? `<span class="pair">${x.parts.map(p => half(p.thumb, p.who, p.name + " " + p.who + " 예시")).join("")}</span>`
+      : `<span class="half one">${x.thumb ? `<img src="${x.thumb}" alt="${esc(x.title)} 예시" loading="lazy">` : `<span class="ph">예시 이미지<br>준비 중</span>`}${x.video ? `<span class="vbadge">영상</span>` : ""}${x.refs ? `<span class="rbadge">첨부 ${x.refs.length}</span>` : ""}</span>`;
+    return `<article class="card${isR && !PAIR[bk] ? " wide" : ""}">
+      <button class="plate" type="button" data-open="${id}" aria-label="${pad(x.no, W)}번 ${esc(x.title)} 상세 보기">${plate}</button>
+      <div class="meta"><span class="no">${pad(x.no, W)}</span><div class="names"><div class="title">${esc(x.title)}</div></div></div>
+      <div class="acts">${x.parts.map(p => `<div class="seg"><button type="button" data-copy="${p.k}" data-id="${id}">${I_COPY}<span>${p.short}</span></button><button type="button" data-ptshare="${p.k}" data-id="${id}" aria-label="${p.who} 공유">${I_SHARE}</button></div>`).join("")}</div>
+    </article>`; }).join("");
+}
+function col(x, p) {
+  const id = x.book + ":" + x.no;
+  const shot = p.video
+    ? `<video src="${p.video}" poster="${p.poster}" controls playsinline preload="none"></video>`
+    : p.full ? `<img src="${p.full}" alt="${esc(p.name)} ${p.who} 예시"><button class="savefab" type="button" data-save="${p.k}" data-id="${id}" aria-label="이미지 저장" title="이미지 저장"${dl ? "" : " hidden"}>${I_SAVE}</button>`
+    : p.fit ? "" : `<span class="ph">예시 이미지 준비 중</span>`;
+  return `<section class="col">${shot ? `<div class="shot${p.fit ? " fit" : ""}">${shot}</div>` : ""}
+    <div><div class="who">${p.who}</div><div class="lookname">${esc(p.name)}</div></div>
+    <pre class="prompt" id="d${p.k}" tabindex="0">${esc(p.text)}</pre>
+    <div class="pair2"><button class="btn gold" type="button" data-copy="${p.k}" data-id="${id}" data-in="1">${I_COPY}<span>프롬프트 복사</span></button><button class="btn" type="button" data-ptshare="${p.k}" data-id="${id}">${I_SHARE}<span>프롬프트 공유</span></button></div>
+    <div class="sharebox" id="sb${p.k}" hidden></div></section>`;
+}
+function shareBox(x, k) {
+  const text = part(x, k).text, enc = encodeURIComponent(text), box = $("sb" + k); if (!box) return;
+  box.innerHTML = `<p>프롬프트 글만 보냅니다. 보낼 곳을 고르세요.</p><div class="links">
+    <a href="https://band.us/plugin/share?body=${enc}&route=claude.ai" target="_blank" rel="noopener">네이버 밴드</a>
+    <a href="https://line.me/R/share?text=${enc}" target="_blank" rel="noopener">라인</a>
+    <a href="https://t.me/share/url?url=${encodeURIComponent(LINK)}&text=${enc}" target="_blank" rel="noopener">텔레그램</a>
+    ${dl ? `<button type="button" data-txt="${k}" data-id="${x.book}:${x.no}">텍스트 파일로 저장</button>` : ""}</div>`;
+  box.hidden = false; box.scrollIntoView({block:"nearest"});
+}
+function saveErr(e) { const c = e && e.code; return c==="declined" ? "취소됨" : c==="host_unavailable" ? "브라우저에서 열면 저장돼요" : c==="rate_limited" ? "잠시 후 다시 눌러 주세요" : "저장할 수 없습니다"; }
+function byId(id) { const [b, no] = String(id).split(":"); return find(b, no); }
+function stopVideo() { const v = $("sheet").querySelector("video"); if (v) v.pause(); }
+function openDetail(id, push) {
+  const x = byId(id); if (!x) return;
+  const key = x.book + ":" + x.no, B = BOOKS[x.book];
+  if (openKey === key) return;
+  if (openKey === null) lastFocus = document.activeElement; else stopVideo();
+  openKey = key;
+  $("sheet").innerHTML = `<div class="shead"><span class="no">${pad(x.no, B.w)}</span><div class="names"><div class="cat">${esc(B.name)} · ${esc(x.cat)}${x.sub ? " · " + esc(x.sub) : ""}</div><div class="title" id="dtitle">${esc(x.title)}</div></div>
+      <button class="icon" type="button" data-close="1" aria-label="닫기">${I_CLOSE}</button></div>
+    <div class="cols${x.parts.length < 2 ? " one" : ""}">${x.parts.map(p => col(x, p)).join("")}</div>
+    ${x.refs ? `<div class="refs"><h4>첨부 이미지 ${x.refs.length}장${x.refName ? " · " + esc(x.refName) : ""}</h4><p>이미지를 만들 때 프롬프트와 함께 올리는 사진입니다. 누르면 저장됩니다.</p><div class="refgrid">${x.refs.map((r, i) => `<button type="button" data-ref="${i}" data-id="${key}" aria-label="첨부 이미지 ${i+1} 저장"><img src="${r}" alt="첨부 이미지 ${i+1}" loading="lazy"><span>${I_SAVE}</span></button>`).join("")}</div></div>` : ""}
+    <div class="credit"><div class="mark">AI 로사쌤의 무료 프롬프트북</div>당근 카페 회원을 위한 특별판<br>© AI 로사쌤 · 무단 배포 금지</div>`;
+  $("veil").hidden = false; $("veil").scrollTop = 0; document.body.style.overflow = "hidden";
+  $("sheet").querySelector("[data-close]").focus();
+  if (push) { try { location.hash = B.hash + x.no; } catch (e) {} }
+}
+function closeDetail(push) {
+  if (openKey === null) return;
+  stopVideo(); openKey = null; $("veil").hidden = true; document.body.style.overflow = "";
+  if (push) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { try { location.hash = ""; } catch (e2) {} } }
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+function setBook(k) { if (!getB(k) || k === bk) return; bk = k; $("q").value = ""; drawBooks(); drawTabs(); draw(); $("tabs").scrollLeft = 0; }
+function fromHash() {
+  let m = (location.hash || "").match(/^#([a-z]+)(\d+)$/);
+  if (m && !HASH[m[1]] && DATA.mv[m[1] + +m[2]]) { const to = DATA.mv[m[1] + +m[2]]; try { history.replaceState(null, "", "#" + to); } catch (e) {} m = to.match(/^([a-z]+)(\d+)$/); m = [null, m[1], m[2]]; }
+  if (m) { const b = HASH[m[1]]; if (b && find(b, m[2])) { if (bk !== "all") setBook(b); openDetail(b + ":" + m[2], false); return; } }
+  closeDetail(false);
+}
+function toast(msg) { let el = $("toast"); if (!el) { el = document.createElement("div"); el.id = "toast"; el.setAttribute("role","status"); el.style.cssText = "position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateX(-50%);z-index:200;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:13px;max-width:86vw;text-align:center"; document.body.appendChild(el); } el.textContent = msg; el.hidden = false; clearTimeout(el._t); el._t = setTimeout(() => el.hidden = true, 2600); }
+function selectText(el) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+function flash(btn, msg, ms) { const sp = btn.querySelector("span"); if (!sp) return; const old = sp.dataset.old || sp.textContent; sp.dataset.old = old; sp.textContent = msg; clearTimeout(btn._t); btn._t = setTimeout(() => sp.textContent = old, ms); }
+function fileName(x, k) { const B = BOOKS[x.book]; return `${B.file}-${pad(x.no, B.w)}-${({f:"female",m:"male",i:"image",v:"video"})[k]}`; }
+document.addEventListener("click", e => {
+  if (e.target === $("veil")) { closeDetail(true); return; }
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.book) { setBook(t.dataset.book); window.scrollTo({top:0}); return; }
+  if (t.dataset.c) { cur[bk] = t.dataset.c; drawTabs(); draw(); return; }
+  if (t.dataset.open) { openDetail(t.dataset.open, true); return; }
+  if (t.dataset.close) { closeDetail(true); return; }
+  if (t.dataset.ref) {
+    const x = byId(t.dataset.id), i = +t.dataset.ref, r = x.refs[i], B = BOOKS[x.book];
+    fetch(r).then(q => { if (!q.ok) throw 0; return q.blob(); }).then(b => dl.save({filename:`${B.file}-${pad(x.no, B.w)}-ref${i+1}${r.slice(r.lastIndexOf("."))}`, data:b})).then(() => toast("첨부 이미지를 저장했습니다"), () => toast("저장할 수 없습니다"));
+    return;
+  }
+  if (t.dataset.save) {
+    const x = byId(t.dataset.id), p = part(x, t.dataset.save);
+    fetch(p.full).then(r => { if (!r.ok) throw {code:"unavailable"}; return r.blob(); })
+      .then(b => dl.save({filename: fileName(x, p.k) + ".jpg", data:b}))
+      .then(() => { t.classList.add("ok"); t.innerHTML = I_CHECK; t.title = "저장됨"; setTimeout(() => { t.classList.remove("ok"); t.innerHTML = I_SAVE; t.title = "이미지 저장"; }, 1600); },
+            e => { if (e && e.code === "declined") return; t.classList.add("no"); t.title = saveErr(e); toast(saveErr(e)); setTimeout(() => t.classList.remove("no"), 2600); });
+    return;
+  }
+  if (t.dataset.txt) {
+    const x = byId(t.dataset.id), p = part(x, t.dataset.txt);
+    dl.save({filename: fileName(x, p.k) + "-prompt.txt", data: p.text})
+      .then(() => { t.textContent = "저장됨"; }, e => { t.textContent = saveErr(e); });
+    return;
+  }
+  if (t.dataset.ptshare) {
+    const x = byId(t.dataset.id), k = t.dataset.ptshare, text = part(x, k).text;
+    const box = () => { openDetail(x.book + ":" + x.no, true); shareBox(x, k); };
+    if (navigator.share) { try { navigator.share({text}).catch(err => { if (!err || err.name !== "AbortError") box(); }); } catch (err) { box(); } }
+    else box();
+    return;
+  }
+  if (t.dataset.copy) {
+    const x = byId(t.dataset.id), k = t.dataset.copy, text = part(x, k).text;
+    const ok = () => flash(t, "복사됨", 1500);
+    const no = () => { if (!t.dataset.in) openDetail(x.book + ":" + x.no, true); const el = $("d" + k); if (el) { selectText(el); el.scrollIntoView({block:"center"}); } flash(t, "선택됨, 길게 눌러 복사", 2500); };
+    try { navigator.clipboard.writeText(text).then(ok, no); } catch (err) { no(); }
+  }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && openKey !== null) closeDetail(true); });
+window.addEventListener("hashchange", fromHash);
+$("q").addEventListener("input", draw);
+dl = { save: async ({filename, data}) => {
+  const blob = data instanceof Blob ? data : new Blob([data], {type:"text/plain;charset=utf-8"});
+  const u = URL.createObjectURL(blob), a = document.createElement("a");
+  a.href = u; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 3000); return {status:"saved"};
+} };
+drawBooks(); drawTabs(); draw(); fromHash();
+}
+boot(window.PROMPTS_DATA);
+</script>
+
+</body>
+</html>
