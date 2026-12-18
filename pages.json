@@ -408,5 +408,12 @@
     "kind": "사진 + 영상",
     "photo": "photo.jpg",
     "locked": false
+  },
+  {
+    "no": "060",
+    "title": "인스타 프로필 제품 등장 광고",
+    "kind": "사진 2종 + 영상",
+    "photo": "photo.jpg",
+    "locked": false
   }
 ]
