@@ -401,5 +401,12 @@
     "kind": "영상",
     "photo": "photo.jpg",
     "locked": false
+  },
+  {
+    "no": "059",
+    "title": "산타 모자 홈파티",
+    "kind": "사진 + 영상",
+    "photo": "photo.jpg",
+    "locked": false
   }
 ]
