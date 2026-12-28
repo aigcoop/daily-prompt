@@ -220,7 +220,8 @@ const ORDER = DATA.meta.map(m => m[0]).filter(k => BOOKS[k]);
 const ALL = { name:"전체", w:3, lead:"내 사진 한 장으로 만드는 크리스마스 인사와 2027 새해 연하장. 사진과 10초 영상 프롬프트 40쌍이에요. 위쪽에서 책을 고르고, 이미지를 누르면 프롬프트 전문이 열립니다.",
   cats:[...new Set(ORDER.map(k => BOOKS[k].group)), VIDEO_TAB], list: ORDER.flatMap(k => BOOKS[k].list) };
 const getB = k => k === "all" ? ALL : BOOKS[k];
-let bk = "all", cur = {all:"전체"}, openKey = null, lastFocus = null, dl = null;
+const HASHBK = ((window.PROMPTS_DATA.meta||[]).find(m => "#"+m[1] === location.hash)||[])[0];
+let bk = HASHBK || "all", cur = {all:"전체"}, openKey = null, lastFocus = null, dl = null;
 Object.keys(BOOKS).forEach(k => cur[k] = "전체");
 const find = (b, no) => BOOKS[b] && BOOKS[b].list.find(v => v.no == no);
 const part = (x, k) => x.parts.find(p => p.k === k) || x.parts[0];
