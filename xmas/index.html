@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI 로사쌤의 크리스마스·새해 인사 프롬프트북</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="description" content="내 사진 한 장으로 만드는 크리스마스 인사와 2027 새해 연하장, 사진과 10초 영상 프롬프트 40쌍. 복사해서 바로 쓰세요.">
+<meta name="description" content="내 사진 한 장으로 만드는 크리스마스 인사와 2027 새해 연하장, 사진과 10초 영상 프롬프트 50쌍. 복사해서 바로 쓰세요.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700&display=swap">
 <style>
 /* 레이아웃: 어두운 갤러리 벽에 초상화를 건 화보집. 목록은 이미지와 복사 버튼만, 프롬프트는 상세 보기에서. */
@@ -158,7 +158,7 @@ footer .wrap { padding-block:22px 34px; border-top:1px solid var(--line); text-a
 <body>
 
 <header><div class="wrap">
-  <p class="eyebrow">Christmas & New Year · 40</p>
+  <p class="eyebrow">Christmas & New Year · 50</p>
   <h1>AI 로사쌤의 크리스마스·새해 인사 프롬프트북</h1>
   <p class="lead" id="lead"></p>
   <div class="by"><b>AI 로사쌤</b><i>·</i>AI네트워크마케팅연구소<i>·</i>지쿱 파트너스<i>·</i>지쿱 AI 대학교</div>
@@ -176,7 +176,7 @@ footer .wrap { padding-block:22px 34px; border-top:1px solid var(--line); text-a
 </main>
 <footer><div class="wrap"><div class="mark">AI 로사쌤의 크리스마스·새해 인사 프롬프트북</div>AI네트워크마케팅연구소 · 지쿱 파트너스 · 지쿱 AI 대학교<br>© AI 로사쌤 · 무단 배포 금지</div></footer>
 <div class="veil" id="veil" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="dtitle"></div></div>
-<script src="prompts.js?v=5"></script>
+<script src="prompts.js?v=6"></script>
 <script>
 function boot(DATA) {
 const LINK = "https://aigcoop.github.io/daily-prompt/xmas/";
@@ -217,7 +217,7 @@ Object.keys(BOOKDATA).forEach(key => {
 });
 const HASH = {}; Object.keys(BOOKS).forEach(k => HASH[BOOKS[k].hash] = k);
 const ORDER = DATA.meta.map(m => m[0]).filter(k => BOOKS[k]);
-const ALL = { name:"전체", w:3, lead:"내 사진 한 장으로 만드는 크리스마스 인사와 2027 새해 연하장. 사진과 10초 영상 프롬프트 40쌍이에요. 위쪽에서 책을 고르고, 이미지를 누르면 프롬프트 전문이 열립니다.",
+const ALL = { name:"전체", w:3, lead:"내 사진 한 장으로 만드는 크리스마스 인사와 2027 새해 연하장. 사진과 10초 영상 프롬프트 50쌍이에요. 위쪽에서 책을 고르고, 이미지를 누르면 프롬프트 전문이 열립니다.",
   cats:[...new Set(ORDER.map(k => BOOKS[k].group)), VIDEO_TAB], list: ORDER.flatMap(k => BOOKS[k].list) };
 const getB = k => k === "all" ? ALL : BOOKS[k];
 const HASHBK = ((window.PROMPTS_DATA.meta||[]).find(m => "#"+m[1] === location.hash)||[])[0];
